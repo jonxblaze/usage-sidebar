@@ -10,6 +10,7 @@ swiftc \
   "$root/Sources/Models/Models.swift" \
   "$root/Sources/Support/JSONMap.swift" \
   "$root/Sources/Support/Secrets.swift" \
+  "$root/Sources/Support/PopoverGate.swift" \
   "$root/Sources/Providers/AntigravityProvider.swift" \
   "$root/Sources/Providers/ClaudeProvider.swift" \
   "$root/Sources/Providers/CopilotProvider.swift" \

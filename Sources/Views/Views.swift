@@ -75,35 +75,35 @@ struct SidebarRoot: View {
         }
     }
 
-    private var expandedBody: some View {
+    private var dockGauges: some View {
         VStack(spacing: 11) {
-            // Providers vertical list
             ForEach(store.visibleProviders) { entry in
                 RingCell(
                     entry: entry,
                     status: store.status(for: entry),
                     activePopoverID: _activePopoverID.projectedValue,
-                    pinnedPopoverID: _pinnedPopoverID.projectedValue
+                    pinnedPopoverID: _pinnedPopoverID.projectedValue,
+                    settingsOpen: _settingsOpen.projectedValue
                 )
             }
 
             if store.visibleProviders.isEmpty && !store.isSearching {
                 Text("None found")
-                    .font(.system(size: 9, weight: .medium))
+                    .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.6))
                     .multilineTextAlignment(.center)
                     .frame(width: 38)
             }
+        }
+    }
 
-            // Divider line
+    private var dockControls: some View {
+        VStack(spacing: 8) {
             Rectangle()
-                .fill(Color.white.opacity(0.10))
-                .frame(width: 24, height: 1)
-                .padding(.vertical, 1)
+                .fill(Color.white.opacity(0.12))
+                .frame(width: 20, height: 1)
 
-            // Settings & Pin toolbar. Side by side, these are wider than the rings.
             VStack(spacing: 6) {
-                // Pin button
                 Button {
                     withAnimation(.spring(response: 0.25, dampingFraction: 0.80)) {
                         store.autoHide.toggle()
@@ -119,7 +119,7 @@ struct SidebarRoot: View {
                             .stroke(
                                 !store.autoHide
                                     ? Color(red: 0.25, green: 0.62, blue: 1.0).opacity(0.60)
-                                    : Color.white.opacity(pinHovered ? 0.20 : 0.10),
+                                    : Color.white.opacity(pinHovered ? 0.22 : 0.16),
                                 lineWidth: 0.75
                             )
                         Image(systemName: !store.autoHide ? "pin.fill" : "pin")
@@ -127,7 +127,7 @@ struct SidebarRoot: View {
                             .foregroundStyle(
                                 !store.autoHide
                                     ? Color(red: 0.25, green: 0.62, blue: 1.0)
-                                    : Color.white.opacity(pinHovered ? 0.95 : 0.65)
+                                    : Color.white.opacity(pinHovered ? 0.95 : 0.72)
                             )
                     }
                     .frame(width: 22, height: 22)
@@ -137,45 +137,58 @@ struct SidebarRoot: View {
                 .onHover { pinHovered = $0 }
                 .help(!store.autoHide ? "Sidebar is pinned open" : "Pin sidebar (prevent auto-hide)")
 
-                // Settings gear button
                 Button {
-                    settingsOpen.toggle()
+                    if settingsOpen {
+                        settingsOpen = false
+                    } else {
+                        activePopoverID = nil
+                        pinnedPopoverID = nil
+                        settingsOpen = true
+                    }
                 } label: {
                     ZStack {
                         Circle()
                             .fill(Color(white: gearHovered || settingsOpen ? 0.18 : 0.12))
                         Circle()
-                            .stroke(Color.white.opacity(gearHovered || settingsOpen ? 0.20 : 0.10), lineWidth: 0.75)
+                            .stroke(Color.white.opacity(gearHovered || settingsOpen ? 0.22 : 0.16), lineWidth: 0.75)
                         Image(systemName: "gearshape.fill")
                             .font(.system(size: 10, weight: .medium))
-                            .foregroundStyle(Color.white.opacity(gearHovered || settingsOpen ? 0.95 : 0.75))
+                            .foregroundStyle(Color.white.opacity(gearHovered || settingsOpen ? 0.95 : 0.72))
                     }
                     .frame(width: 22, height: 22)
                     .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .onHover { gearHovered = $0 }
-                .popover(isPresented: _settingsOpen.projectedValue, arrowEdge: .leading) {
-                    SettingsPopover(store: store)
+                .background {
+                    PanelPopover(id: "settings", isPresented: _settingsOpen.projectedValue, edge: .minX) {
+                        SettingsPopover(store: store)
+                    }
                 }
                 .help("Settings")
             }
 
-            // Hide / Collapse handle
             Button {
                 withAnimation(.spring(response: 0.30, dampingFraction: 0.80)) {
                     store.expanded = false
                 }
             } label: {
                 Capsule()
-                    .fill(Color.white.opacity(collapseHovered ? 0.50 : 0.22))
-                    .frame(width: 18, height: 3.5)
-                    .padding(.top, 2)
+                    .fill(Color.white.opacity(collapseHovered ? 0.55 : 0.34))
+                    .frame(width: 16, height: 3)
+                    .padding(.vertical, 4)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .onHover { collapseHovered = $0 }
             .help("Hide sidebar (collapse to tab)")
+        }
+    }
+
+    private var expandedBody: some View {
+        VStack(spacing: 14) {
+            dockGauges
+            dockControls
         }
         .padding(.top, 14)
         .padding(.bottom, 12)
@@ -203,22 +216,7 @@ struct SidebarRoot: View {
             }
         } label: {
             ZStack {
-                EdgeScoopShape(cornerRadius: 10)
-                    .fill(EdgeScoopShape.fill)
-                    .overlay {
-                        EdgeScoopShape(cornerRadius: 10, isOutline: true)
-                            .stroke(
-                                LinearGradient(
-                                    colors: [
-                                        Color.white.opacity(tabHovered ? 0.35 : 0.16),
-                                        Color.white.opacity(tabHovered ? 0.16 : 0.06)
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomLeading
-                                ),
-                                lineWidth: 1
-                            )
-                    }
+                SidebarBackground(cornerRadius: 10, hovered: tabHovered)
 
                 Image(systemName: "chevron.left")
                     .font(.system(size: 9.5, weight: .bold))
@@ -266,6 +264,7 @@ struct RingCell: View {
     @Binding var activePopoverID: String?
     /// The cell a click is holding open. Hover-opened popovers close on exit.
     @Binding var pinnedPopoverID: String?
+    @Binding var settingsOpen: Bool
     private var id: String { entry.id }
     private var hover: Bool {
         get { _hover.wrappedValue }
@@ -301,6 +300,7 @@ struct RingCell: View {
             guard !Task.isCancelled else { return }
             if hovering {
                 if pinnedPopoverID != id { pinnedPopoverID = nil }
+                settingsOpen = false
                 activePopoverID = id
             } else if activePopoverID == id, pinnedPopoverID != id {
                 activePopoverID = nil
@@ -315,6 +315,7 @@ struct RingCell: View {
                 pinnedPopoverID = nil
                 activePopoverID = nil
             } else {
+                settingsOpen = false
                 pinnedPopoverID = id
                 activePopoverID = id
             }
@@ -357,7 +358,7 @@ struct RingCell: View {
                 Text(status.ringCaption)
                     .font(.system(size: 11.5, weight: .bold, design: .rounded))
                     .monospacedDigit()
-                    .foregroundStyle(Color.white.opacity(0.92))
+                    .foregroundStyle(Color.white)
                     .lineLimit(1)
             }
             .scaleEffect(hover ? 1.06 : 1.0)
@@ -365,8 +366,10 @@ struct RingCell: View {
         }
         .buttonStyle(.plain)
         .onHover { handleHover($0) }
-        .popover(isPresented: isOpen, arrowEdge: .leading) {
-            UsagePopover(entry: entry, status: status)
+        .background {
+            PanelPopover(id: id, isPresented: isOpen, edge: .minX) {
+                UsagePopover(entry: entry, status: status)
+            }
         }
     }
 }
@@ -385,7 +388,7 @@ struct RingTrack<Fill: ShapeStyle>: View {
             // Inactive subtle track
             Circle()
                 .inset(by: inset)
-                .stroke(Color.white.opacity(0.10), lineWidth: lineWidth)
+                .stroke(Color.white.opacity(0.16), lineWidth: lineWidth)
 
             // Active progress arc
             Circle()
@@ -439,22 +442,38 @@ struct EdgeScoopShape: Shape {
     }
 }
 
-/// Solid obsidian dark background with subtle border gradient.
+/// Obsidian scoop. Light falls from the top, the same way the app icon is lit.
 struct SidebarBackground: View {
+    var cornerRadius: CGFloat = 18
+    var hovered = false
+
     var body: some View {
-        EdgeScoopShape(cornerRadius: 18)
+        EdgeScoopShape(cornerRadius: cornerRadius)
             .fill(EdgeScoopShape.fill)
             .overlay {
-                EdgeScoopShape(cornerRadius: 18, isOutline: true)
+                EdgeScoopShape(cornerRadius: cornerRadius)
+                    .fill(
+                        LinearGradient(
+                            stops: [
+                                .init(color: Color.white.opacity(0.08), location: 0),
+                                .init(color: Color.white.opacity(0.02), location: 0.22),
+                                .init(color: Color.clear, location: 0.5),
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+            }
+            .overlay {
+                EdgeScoopShape(cornerRadius: cornerRadius, isOutline: true)
                     .stroke(
                         LinearGradient(
                             colors: [
-                                Color.white.opacity(0.18),
-                                Color.white.opacity(0.06),
-                                Color.white.opacity(0.12)
+                                Color.white.opacity(hovered ? 0.36 : 0.22),
+                                Color.white.opacity(hovered ? 0.10 : 0.05),
                             ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomLeading
+                            startPoint: .top,
+                            endPoint: .bottom
                         ),
                         lineWidth: 1
                     )
@@ -857,6 +876,7 @@ struct UsagePopover: View {
         }
         .padding(16)
         .frame(width: 290, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
         .background(.ultraThinMaterial)
         .preferredColorScheme(.dark)
     }
@@ -998,6 +1018,7 @@ struct SettingsPopover: View {
         }
         .padding(16)
         .frame(width: 220, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
         .background(.ultraThinMaterial)
         .preferredColorScheme(.dark)
     }
@@ -1005,6 +1026,24 @@ struct SettingsPopover: View {
 
 struct UsageRowView: View {
     let row: UsageRow
+    // Stored State, not @State. Command Line Tools do not ship SwiftUIMacros.
+    private var shown: Double {
+        get { _shown.wrappedValue }
+        nonmutating set { _shown.wrappedValue = newValue }
+    }
+    private var _shown = State(wrappedValue: 0.0)
+    private var didReveal: Bool {
+        get { _didReveal.wrappedValue }
+        nonmutating set { _didReveal.wrappedValue = newValue }
+    }
+    private var _didReveal = State(wrappedValue: false)
+
+    /// Same ease as the ring. The system popover already moves the sheet.
+    private var barAnimation: Animation? {
+        NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+            ? nil
+            : .easeInOut(duration: 0.35)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -1020,30 +1059,13 @@ struct UsageRowView: View {
                 }
             }
             if row.unlimited {
-                Capsule()
-                    .fill(Color.white.opacity(0.10))
-                    .frame(height: 6)
-                    .overlay(alignment: .leading) {
-                        Capsule()
-                            .fill(Color(red: 0.30, green: 0.82, blue: 0.45))
-                            .frame(maxWidth: .infinity)
-                    }
+                revealTrack(fraction: 1, fill: Color(red: 0.30, green: 0.82, blue: 0.45), dimGradient: false)
                 Text("Unlimited")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.8))
             } else if let pct = row.percentUsed {
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        // The whole scale stays visible, dimmed past the used part.
-                        Capsule().fill(BarTone.gradient).opacity(0.40)
-                        Capsule()
-                            .fill(BarTone.gradient)
-                            .mask(alignment: .leading) {
-                                Capsule().frame(width: max(6, geo.size.width * UsageMath.fraction(pct)))
-                            }
-                    }
-                }
-                .frame(height: 6)
+                revealTrack(fraction: UsageMath.fraction(pct), fill: BarTone.gradient, dimGradient: true)
+                    .animation(barAnimation, value: pct)
                 Text("\(Int(pct.rounded()))% Used")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.8))
@@ -1052,6 +1074,40 @@ struct UsageRowView: View {
                 Text("—")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.6))
+            }
+        }
+    }
+
+    /// Bright fill draws from the leading edge. The dim scale does not move.
+    private func revealTrack<F: ShapeStyle>(fraction: Double, fill: F, dimGradient: Bool) -> some View {
+        GeometryReader { geo in
+            let settled = max(6, geo.size.width * fraction)
+            ZStack(alignment: .leading) {
+                if dimGradient {
+                    Capsule().fill(BarTone.gradient).opacity(0.40)
+                } else {
+                    Capsule().fill(Color.white.opacity(0.10))
+                }
+                Capsule()
+                    .fill(fill)
+                    .mask(alignment: .leading) {
+                        Capsule().frame(width: settled * shown)
+                    }
+            }
+            .onAppear { reveal(width: geo.size.width) }
+            .onChange(of: geo.size.width) { _, width in reveal(width: width) }
+        }
+        .frame(height: 6)
+    }
+
+    private func reveal(width: CGFloat) {
+        guard width > 1, !didReveal else { return }
+        didReveal = true
+        if barAnimation == nil {
+            shown = 1
+        } else {
+            withAnimation(.easeInOut(duration: 0.35)) {
+                shown = 1
             }
         }
     }

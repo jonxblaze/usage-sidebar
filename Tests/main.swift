@@ -152,4 +152,30 @@ check("a seen built-in stays visible", grok.isVisible(status: noSignIn, wasSeen:
 let customEntry = ProviderEntry.custom(CustomProvider(name: "x", color: .blue, usageURL: "https://x.test", percentPath: "p"))
 check("custom providers always show", customEntry.isVisible(status: .loading, wasSeen: false))
 
+var gate = PopoverGate()
+check("first present shows", gate.present("claude", isShown: false) == .show)
+check("same present updates", gate.present("claude", isShown: true) == .update)
+check("switch closes first", gate.present("grok", isShown: true) == .closeThenShow)
+check("old ring cannot dismiss the new request", gate.dismiss("claude", isShown: true) == .close)
+check("close hands the popover to the waiting ring", gate.didClose() == .handoff(closed: "claude", next: "grok"))
+check("waiting ring is now shown", gate.present("grok", isShown: true) == .update)
+check("outside close notifies that ring", gate.dismiss("grok", isShown: true) == .close && gate.didClose() == .notify("grok"))
+check("a missed present can show again", gate.present("claude", isShown: false) == .show)
+
+check(
+    "a committed switch shows the new ring and drops the old one",
+    PopoverGate.afterClose(closed: "claude", pending: "grok", stillWanted: ["grok"]) == .showNext("grok", drop: "claude")
+)
+check(
+    "a cancelled switch restores the ring that is still presented",
+    PopoverGate.afterClose(closed: "claude", pending: nil, stillWanted: ["claude"]) == .restore("claude")
+)
+check(
+    "a real dismiss clears the ring nobody wants",
+    PopoverGate.afterClose(closed: "claude", pending: nil, stillWanted: []) == .notify("claude")
+)
+check("short sheet keeps its height", PopoverMeasure.height(ideal: 220, screenVisible: 1000) == 220)
+check("tall sheet stops at the screen margin", PopoverMeasure.height(ideal: 5000, screenVisible: 1000) == 936)
+check("tiny screen still leaves a sheet", PopoverMeasure.height(ideal: 5000, screenVisible: 100) == 160)
+
 exit(failures == 0 ? 0 : 1)

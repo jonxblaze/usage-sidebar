@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-09T17:38:37-06:00",
+  "title": "Design System: Usage Sidebar",
+  "extensions": {
+    "colorMeta": {
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian",
+        "canonical": "oklch(17.1% 0.005 285.8)",
+        "tonalRamp": [
+          "#0B0B0D",
+          "#252528",
+          "#424245",
+          "#616164",
+          "#828285",
+          "#A4A5A8",
+          "#C9C9CC",
+          "#EEEEF2"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Gauge Plate",
+        "canonical": "oklch(23.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "plate-hover": {
+        "role": "neutral",
+        "displayName": "Plate Hover",
+        "canonical": "oklch(30.1% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "claude": {
+        "role": "provider",
+        "displayName": "Claude",
+        "canonical": "oklch(68.3% 0.199 38.7)",
+        "tonalRamp": [
+          "#1B0300",
+          "#451000",
+          "#742200",
+          "#A73400",
+          "#DD4800",
+          "#FF7648",
+          "#FFB49C",
+          "#FFE9E2"
+        ]
+      },
+      "grok": {
+        "role": "provider",
+        "displayName": "Grok",
+        "canonical": "oklch(80.1% 0.187 156.2)",
+        "tonalRamp": [
+          "#000F05",
+          "#002E17",
+          "#00502D",
+          "#007444",
+          "#009B5C",
+          "#00C475",
+          "#38EC95",
+          "#C4FFD9"
+        ]
+      },
+      "antigravity": {
+        "role": "provider",
+        "displayName": "Antigravity",
+        "canonical": "oklch(90.4% 0.204 117.4)",
+        "tonalRamp": [
+          "#0A0D00",
+          "#232900",
+          "#3F4700",
+          "#5D6900",
+          "#7D8C00",
+          "#9EB100",
+          "#C1D800",
+          "#E5FF43"
+        ]
+      },
+      "copilot": {
+        "role": "provider",
+        "displayName": "Copilot",
+        "canonical": "oklch(69.0% 0.168 252.1)",
+        "tonalRamp": [
+          "#000B1D",
+          "#00254A",
+          "#00427C",
+          "#0062B1",
+          "#1F84E2",
+          "#59A9FF",
+          "#A2CDFF",
+          "#E3F0FF"
+        ]
+      },
+      "gauge-green": {
+        "role": "gauge",
+        "displayName": "Gauge Green",
+        "canonical": "oklch(84.5% 0.225 148.9)",
+        "tonalRamp": [
+          "#001003",
+          "#002E0E",
+          "#00511F",
+          "#007630",
+          "#009D42",
+          "#00C656",
+          "#2DEF70",
+          "#C8FFD0"
+        ]
+      },
+      "gauge-yellow": {
+        "role": "gauge",
+        "displayName": "Gauge Yellow",
+        "canonical": "oklch(91.6% 0.184 100.8)",
+        "tonalRamp": [
+          "#0E0B00",
+          "#2B2500",
+          "#4B4300",
+          "#6E6200",
+          "#938300",
+          "#BAA600",
+          "#E3CB00",
+          "#FFF196"
+        ]
+      },
+      "gauge-orange": {
+        "role": "gauge",
+        "displayName": "Gauge Orange",
+        "canonical": "oklch(76.4% 0.172 60.7)",
+        "tonalRamp": [
+          "#150700",
+          "#3A1D00",
+          "#633500",
+          "#8F4F00",
+          "#BE6A00",
+          "#EF8700",
+          "#FFB87B",
+          "#FFEADA"
+        ]
+      },
+      "gauge-red": {
+        "role": "gauge",
+        "displayName": "Gauge Red",
+        "canonical": "oklch(65.9% 0.228 27.8)",
+        "tonalRamp": [
+          "#1F0000",
+          "#4D0002",
+          "#810006",
+          "#B8000D",
+          "#EC2826",
+          "#FF7366",
+          "#FFB3A8",
+          "#FFE9E5"
+        ]
+      },
+      "unlimited": {
+        "role": "gauge",
+        "displayName": "Unlimited",
+        "canonical": "oklch(76.6% 0.176 149.6)",
+        "tonalRamp": [
+          "#001003",
+          "#002E10",
+          "#005120",
+          "#007632",
+          "#009D46",
+          "#3AC265",
+          "#66E888",
+          "#C7FFD1"
+        ]
+      },
+      "custom-orange": {
+        "role": "provider",
+        "displayName": "Custom Orange",
+        "canonical": "oklch(74.6% 0.168 56.6)",
+        "tonalRamp": [
+          "#160700",
+          "#3C1B00",
+          "#653200",
+          "#934C00",
+          "#C26600",
+          "#F1851C",
+          "#FFB783",
+          "#FFEADC"
+        ]
+      },
+      "custom-yellow": {
+        "role": "provider",
+        "displayName": "Custom Yellow",
+        "canonical": "oklch(85.4% 0.162 93.9)",
+        "tonalRamp": [
+          "#0F0B00",
+          "#2E2400",
+          "#504100",
+          "#745F00",
+          "#9B8000",
+          "#C4A200",
+          "#ECC629",
+          "#FFEEB5"
+        ]
+      },
+      "custom-purple": {
+        "role": "provider",
+        "displayName": "Custom Purple",
+        "canonical": "oklch(67.0% 0.195 299.4)",
+        "tonalRamp": [
+          "#110027",
+          "#32005E",
+          "#550A97",
+          "#743ABD",
+          "#955FE4",
+          "#B589FF",
+          "#D2BCFF",
+          "#F1EBFF"
+        ]
+      },
+      "custom-pink": {
+        "role": "provider",
+        "displayName": "Custom Pink",
+        "canonical": "oklch(70.0% 0.194 353.3)",
+        "tonalRamp": [
+          "#1D000D",
+          "#480029",
+          "#7A0049",
+          "#AC126A",
+          "#D4428C",
+          "#FC68AF",
+          "#FFADCF",
+          "#FFE7F0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Popover title and the Settings title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Usage-row name. Section titles in Manage Providers are the same size, semibold."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hints, errors, toggles, and settings rows."
+      },
+      "label": {
+        "displayName": "Readout",
+        "purpose": "The percent under a ring. Rounded, monospaced digits, full white."
+      }
+    },
+    "shadows": [
+      {
+        "name": "system-float",
+        "value": "macOS window and popover shadow. The app sets no offset, blur, or color.",
+        "purpose": "The panel, the usage popover, and the settings popover. The only lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "spring-dock",
+        "value": "spring(response: 0.28, dampingFraction: 0.82)",
+        "purpose": "Open and close the dock, including hover on the collapsed tab."
+      },
+      {
+        "name": "spring-pin",
+        "value": "spring(response: 0.25, dampingFraction: 0.80)",
+        "purpose": "Pin toggle."
+      },
+      {
+        "name": "spring-collapse",
+        "value": "spring(response: 0.30, dampingFraction: 0.80)",
+        "purpose": "Collapse handle and Hide to Tab."
+      },
+      {
+        "name": "spring-badge",
+        "value": "spring(response: 0.25, dampingFraction: 0.72)",
+        "purpose": "Badge hover scale to 1.06."
+      },
+      {
+        "name": "ease-ring",
+        "value": "easeInOut 0.35s",
+        "purpose": "Session and weekly ring progress."
+      },
+      {
+        "name": "ease-bar",
+        "value": "easeInOut 0.35s",
+        "purpose": "Popover bar draws to the true percent on open, and eases to a later reading. Reduce Motion shows the final fill."
+      },
+      {
+        "name": "ease-chevron",
+        "value": "easeInOut 0.18s",
+        "purpose": "Collapsed-tab chevron nudge."
+      },
+      {
+        "name": "ease-panel",
+        "value": "easeInEaseOut 0.25s",
+        "purpose": "NSPanel resize when the dock opens or closes."
+      },
+      {
+        "name": "delay-hover",
+        "value": "150ms",
+        "purpose": "Both ways, before a badge popover shows or hides."
+      },
+      {
+        "name": "delay-autohide",
+        "value": "350ms",
+        "purpose": "Grace period after the pointer leaves the dock."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Provider badge",
+      "kind": "custom",
+      "refersTo": "badge",
+      "description": "38pt ring cell. Sample uses Claude for the session ring and a quarter turn of gauge heat for the weekly ring. The star stands in for the vendor path in ProviderMark. Hover scale in the app is a spring, not this CSS ease.",
+      "html": "<div class=\"ds-badge\" tabindex=\"0\"><div class=\"ds-badge-rings\"><span class=\"ds-badge-weekly\"></span><span class=\"ds-badge-session\"></span><span class=\"ds-badge-plate\"><svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M8 1.2 9.1 6.9 14.8 8 9.1 9.1 8 14.8 6.9 9.1 1.2 8 6.9 6.9Z\"/></svg></span></div><div class=\"ds-readout\">20%</div></div>",
+      "css": ".ds-badge{display:flex;flex-direction:column;align-items:center;gap:3px;width:38px;color:#fff;background:transparent;}.ds-badge-rings{position:relative;width:38px;height:38px;}.ds-badge-weekly,.ds-badge-session{position:absolute;inset:0;border-radius:50%;}.ds-badge-weekly{background:conic-gradient(from -90deg,#33F273 0%,#FFE626 8%,#FF941A 16%,#FF4038 25%,rgba(255,255,255,.1) 25% 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.2px),#000 calc(100% - 2.1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.2px),#000 calc(100% - 2.1px));}.ds-badge-session{inset:5px;background:conic-gradient(from -90deg,#FA6129 0 20%,rgba(255,255,255,.1) 20% 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.8px),#000 calc(100% - 2.7px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.8px),#000 calc(100% - 2.7px));}.ds-badge-plate{position:absolute;inset:5.5px;display:grid;place-items:center;border-radius:50%;background:#1F1F1F;}.ds-readout{font-family:ui-rounded,-apple-system,sans-serif;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.92);line-height:1;}.ds-badge{transition:transform .25s ease;}.ds-badge:hover,.ds-badge:focus-visible{transform:scale(1.06);outline:none;}"
+    },
+    {
+      "name": "Usage bar",
+      "kind": "custom",
+      "description": "6pt capsule. The full gauge stays visible, dimmed past the used amount. Red is only at the far end. On open the bright portion draws to the true percent in 0.35s ease-in-out. The label and percent do not move.",
+      "html": "<div class=\"ds-bar\"><div class=\"ds-bar-label\"><span>Current session</span><span class=\"ds-bar-meta\">Resets in 14 min</span></div><div class=\"ds-bar-track\"><div class=\"ds-bar-used\"></div></div><div class=\"ds-bar-pct\">20% Used</div></div>",
+      "css": ".ds-bar{width:258px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}.ds-bar-label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:500;}.ds-bar-meta{font-size:11px;font-weight:400;color:rgba(255,255,255,.55);}.ds-bar-track{position:relative;height:6px;margin-top:6px;border-radius:999px;overflow:hidden;}.ds-bar-track::before{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,#33F273 0%,#FFE626 33%,#FF941A 66%,#FF4038 100%);opacity:.4;}.ds-bar-used{position:relative;height:6px;width:20%;background:linear-gradient(90deg,#33F273 0%,#FFE626 33%,#FF941A 66%,#FF4038 100%);background-size:258px 6px;animation:ds-bar-draw .35s ease-in-out both;}.ds-bar-pct{margin-top:6px;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);}@keyframes ds-bar-draw{from{width:0}to{width:20%}}@media (prefers-reduced-motion:reduce){.ds-bar-used{animation:none;}}"
+    },
+    {
+      "name": "Edge dock",
+      "kind": "custom",
+      "refersTo": "dock",
+      "description": "Open scoop, 52pt, obsidian at 96% opacity. Right side is square and unstroked. The inset line is the hairline, not a shadow.",
+      "html": "<div class=\"ds-dock\" tabindex=\"0\"><div class=\"ds-dock-cell\"><div class=\"ds-dock-mark\"></div><div class=\"ds-dock-pct\">20%</div></div><div class=\"ds-dock-rule\"></div><button class=\"ds-dock-tool\" type=\"button\" aria-label=\"Pin\"><svg viewBox=\"0 0 16 16\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M9.5 1.5 14.5 6.5 11 7.5 9.2 12.2 6.8 9.8 3 13.5 2.5 13 6.2 9.2 3.8 6.8 8.5 5Z\"/></svg></button><button class=\"ds-dock-tool\" type=\"button\" aria-label=\"Settings\"><svg viewBox=\"0 0 16 16\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8 5.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6ZM6.2 1.6l.4 1.8a5 5 0 0 1 1.5-.5l.7-1.7h1.2l.3 1.8c.5.1 1 .4 1.4.7l1.6-.9.9.9-1 1.5c.3.4.5.9.6 1.4l1.8.4v1.2l-1.8.3a5 5 0 0 1-.6 1.5l1 1.5-.9.9-1.6-.9a5 5 0 0 1-1.4.6l-.4 1.8H7.6l-.3-1.8a5 5 0 0 1-1.5-.6l-1.6.9-.9-.9 1-1.5a5 5 0 0 1-.6-1.4l-1.8-.4V7.2l1.8-.3c.1-.5.3-1 .6-1.4l-1-1.6.9-.9 1.6.9c.4-.3.9-.5 1.4-.6Z\"/></svg></button><div class=\"ds-dock-handle\"></div></div>",
+      "css": ".ds-dock{box-sizing:border-box;width:52px;padding:14px 6px 12px 7px;display:flex;flex-direction:column;align-items:center;gap:11px;background:rgba(15,15,18,.96);border-radius:18px 0 0 18px;color:#fff;box-shadow:inset 1px 0 0 rgba(255,255,255,.14);}.ds-dock-cell{display:flex;flex-direction:column;align-items:center;gap:3px;}.ds-dock-mark{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#1F1F1F 0 12px,transparent 12.5px),conic-gradient(from -90deg,#FA6129 0 20%,rgba(255,255,255,.1) 20% 100%);}.ds-dock-pct{font-family:ui-rounded,-apple-system,sans-serif;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.92);}.ds-dock-rule{width:24px;height:1px;background:rgba(255,255,255,.1);margin:1px 0;}.ds-dock-tool{width:22px;height:22px;border-radius:50%;border:.75px solid rgba(255,255,255,.1);background:#1F1F1F;color:rgba(255,255,255,.65);display:grid;place-items:center;padding:0;}.ds-dock-tool:hover,.ds-dock-tool:focus-visible{background:#2E2E2E;color:rgba(255,255,255,.95);border-color:rgba(255,255,255,.2);outline:none;}.ds-dock-handle{width:18px;height:3.5px;border-radius:999px;background:rgba(255,255,255,.22);margin-top:2px;}.ds-dock-handle:hover{background:rgba(255,255,255,.5);}"
+    },
+    {
+      "name": "Collapsed tab",
+      "kind": "custom",
+      "description": "18 by 58pt edge tab. Same fill as the dock, 10pt left radius, no right edge.",
+      "html": "<button class=\"ds-tab\" type=\"button\" aria-label=\"Show Usage Sidebar\"><svg viewBox=\"0 0 16 16\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 3 5 8l5 5\"/></svg></button>",
+      "css": ".ds-tab{width:18px;height:58px;border:0;border-radius:10px 0 0 10px;background:rgba(15,15,18,.96);color:rgba(255,255,255,.75);box-shadow:inset 1px 0 0 rgba(255,255,255,.12);display:grid;place-items:center;padding:0 0 0 1px;}.ds-tab:hover,.ds-tab:focus-visible{color:#fff;box-shadow:inset 1px 0 0 rgba(255,255,255,.28);outline:none;}.ds-tab:hover svg,.ds-tab:focus-visible svg{transform:translateX(-1.5px);}"
+    },
+    {
+      "name": "Tool button",
+      "kind": "button",
+      "refersTo": "tool-button",
+      "description": "Pin or gear at rest. 22pt circle, 0.75pt stroke. The app has no separate focus ring; focus matches hover.",
+      "html": "<button class=\"ds-tool\" type=\"button\" aria-label=\"Settings\"><svg viewBox=\"0 0 16 16\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8 5.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6ZM6.2 1.6l.4 1.8a5 5 0 0 1 1.5-.5l.7-1.7h1.2l.3 1.8c.5.1 1 .4 1.4.7l1.6-.9.9.9-1 1.5c.3.4.5.9.6 1.4l1.8.4v1.2l-1.8.3a5 5 0 0 1-.6 1.5l1 1.5-.9.9-1.6-.9a5 5 0 0 1-1.4.6l-.4 1.8H7.6l-.3-1.8a5 5 0 0 1-1.5-.6l-1.6.9-.9-.9 1-1.5a5 5 0 0 1-.6-1.4l-1.8-.4V7.2l1.8-.3c.1-.5.3-1 .6-1.4l-1-1.6.9-.9 1.6.9c.4-.3.9-.5 1.4-.6Z\"/></svg></button>",
+      "css": ".ds-tool{width:22px;height:22px;border-radius:50%;border:.75px solid rgba(255,255,255,.1);background:#1F1F1F;color:rgba(255,255,255,.65);display:grid;place-items:center;padding:0;}.ds-tool:hover,.ds-tool:focus-visible{background:#2E2E2E;color:rgba(255,255,255,.95);border-color:rgba(255,255,255,.2);outline:none;}"
+    },
+    {
+      "name": "Pinned tool button",
+      "kind": "button",
+      "refersTo": "tool-button-pinned",
+      "description": "Pin while the dock is held open. Symbol and stroke use Copilot blue. Same hex as the Copilot mark, on purpose.",
+      "html": "<button class=\"ds-pin\" type=\"button\" aria-pressed=\"true\" aria-label=\"Sidebar is pinned open\"><svg viewBox=\"0 0 16 16\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M9.5 1.5 14.5 6.5 11 7.5 9.2 12.2 6.8 9.8 3 13.5 2.5 13 6.2 9.2 3.8 6.8 8.5 5Z\"/></svg></button>",
+      "css": ".ds-pin{width:22px;height:22px;border-radius:50%;border:.75px solid rgba(64,158,255,.6);background:#2E2E2E;color:#409EFF;display:grid;place-items:center;padding:0;}.ds-pin:hover,.ds-pin:focus-visible{filter:brightness(1.08);outline:none;}"
+    },
+    {
+      "name": "Usage popover",
+      "kind": "card",
+      "refersTo": "popover",
+      "description": "290pt reading sheet. Shipping surface is dark ultraThinMaterial with the macOS popover shadow and the system corner. This preview approximates the material only. It paints no shadow, and its 16px corner is a stand-in.",
+      "html": "<div class=\"ds-popover\" tabindex=\"0\"><div class=\"ds-popover-head\"><span class=\"ds-popover-disc\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M8 1.2 9.1 6.9 14.8 8 9.1 9.1 8 14.8 6.9 9.1 1.2 8 6.9 6.9Z\"/></svg></span><span class=\"ds-popover-title\">Claude Usage</span></div><div class=\"ds-popover-row\"><div class=\"ds-popover-line\"><span>Current session</span><span class=\"ds-popover-meta\">Resets in 14 min</span></div><div class=\"ds-popover-track\"><div class=\"ds-popover-used\"></div></div><div class=\"ds-popover-pct\">20% Used</div></div></div>",
+      "css": ".ds-popover{box-sizing:border-box;width:290px;padding:16px;color:#fff;background:rgba(44,44,50,.55);backdrop-filter:blur(24px) saturate(1.4);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}.ds-popover-head{display:flex;align-items:center;gap:9px;}.ds-popover-disc{width:26px;height:26px;border-radius:50%;background:rgba(250,97,41,.25);display:grid;place-items:center;}.ds-popover-title{font-size:15px;font-weight:600;}.ds-popover-row{margin-top:14px;}.ds-popover-line{display:flex;justify-content:space-between;font-size:13px;font-weight:500;}.ds-popover-meta{font-size:11px;font-weight:400;color:rgba(255,255,255,.55);}.ds-popover-track{position:relative;height:6px;margin-top:6px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,#33F273 0%,#FFE626 33%,#FF941A 66%,#FF4038 100%);}.ds-popover-track::after{content:\"\";position:absolute;left:20%;right:0;top:0;bottom:0;background:rgba(20,20,24,.6);}.ds-popover-used{display:none;}.ds-popover-pct{margin-top:6px;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);}.ds-popover:hover,.ds-popover:focus-visible{outline:none;background:rgba(52,52,58,.62);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Edge Gauge",
+    "overview": "Usage Sidebar rests on the right edge of the display the way a meter rests in the bezel of a screen. The dock is a dark, quiet instrument. The reading happens beside it, on a soft sheet of macOS material that lifts off the gauge and lets the desktop show through.\n\nThe dock stays dense and narrow. One circle per tool, a number under it, then a small pair of controls. Nothing in that strip competes with the rings. The popover is the ambient half: a little more air, a translucent ground, and the full scale of each limit drawn as one bar that warms from green to red. Warmth belongs to the reading. The dock stays obsidian.",
+    "keyCharacteristics": [
+      "A scoop, open on the right and rounded only on the left",
+      "Session ring in the tool's own color, weekly ring in gauge heat",
+      "A rounded, monospaced readout under every ring",
+      "A flat dock, and one system lift for anything that leaves it",
+      "Settings and provider management stay ordinary macOS controls"
+    ],
+    "rules": [
+      {
+        "name": "The Heat Rule",
+        "body": "Red is 100%. The bar paints the whole scale, bright up to the used amount and dimmed after it, so a low number never looks hot. The weekly ring uses the same stops around the circle. A round line cap is forbidden on that ring, because the red end would show behind 12 o'clock.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vendor Ink Rule",
+        "body": "A provider color paints that tool's session ring and the small disc in its popover. It does not paint the dock, the weekly ring, or general chrome. The pinned pin borrows Copilot blue because that is the value in the code. Do not introduce a second blue to \"separate\" them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readout Rule",
+        "body": "The number under a ring is 11.5pt, bold, rounded, and monospaced. It is not a caption to restyle into tracked uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Edge Rule",
+        "body": "The right side of the scoop is the edge of the screen. It has no border, no margin, and no second corner.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "One shadow, the system's. Do not add a softer second shadow, and do not invent a ramp.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Scoop Rule",
+        "body": "Round the left. Leave the right open.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Circle Rule",
+        "body": "A provider is a circle. A limit is a capsule. Don't swap them.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep the dock on Obsidian at 96% opacity, open on the right, with the hairline only on the left contour.",
+      "**Do** paint the session ring in that provider's color and the weekly ring in gauge heat.",
+      "**Do** leave the readout at 11.5pt bold rounded monospaced digits.",
+      "**Do** lift popovers with the macOS system shadow, on dark thin material.",
+      "**Do** leave Settings and Manage Providers on system switches, fields, and buttons.",
+      "**Do** show — on an idle track when the percent is unknown."
+    ],
+    "donts": [
+      "**Don't** close the right edge of the scoop, or give the dock a right border.",
+      "**Don't** paint the dock, the weekly ring, or general chrome in a provider color.",
+      "**Don't** let red appear before 100%, or put a round cap on the weekly ring.",
+      "**Don't** add a custom shadow, a second shadow, or the app-icon shadow to UI.",
+      "**Don't** replace a vendor mark with a generic icon, or restyle the readout as a label.",
+      "**Don't** invent a responsive layout. The strip has two widths: 52pt and 18pt."
+    ]
+  }
+}
