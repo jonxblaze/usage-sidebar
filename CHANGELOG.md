@@ -10,6 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.2.14] - 2026-11-09
+
+### Fixed
+- **Usage sheet**: opens while another app is active. The old SwiftUI popover was often dropped, and the badge stayed marked open until the pointer left and came back.
+- **Usage sheet height**: follows the rows. A long provider scrolls. The sheet stops at the visible screen minus 64 points instead of clipping.
+
+### Changed
+- **Dock**: light falls from the top, the same way the app icon is lit. Ring tracks stay visible at low usage. The percent under a ring is full white. The pin and gear sit apart from the gauges.
+
+---
+
 ## [1.2.13] - 2026-11-09
 
 ### Changed

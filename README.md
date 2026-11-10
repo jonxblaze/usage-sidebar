@@ -20,7 +20,7 @@ This is an `LSUIElement` accessory app (no Dock icon). Hover any badge to open a
 - **Organic Right-Edge Scoop (`EdgeScoopShape`)**: Obsidian dark dock (`#0F0F12`) with rounded left corners and no right border, so it appears to come out of the right edge of your display.
 - **Vertical Badge Widget System**:
   - 38×38pt circular badges with two rings. The inner ring is session usage in the provider's color. The outer ring is weekly usage on the same green-to-red scale as the popover bars, so red is only reached at 100%. A provider with no weekly limit has no outer ring.
-  - High-legibility monospaced percentage readouts (`13pt .monospacedDigit()`) placed directly below each badge.
+  - High-legibility percentage readouts (11.5pt, bold, rounded, monospaced digits) placed directly below each badge.
   - Interactive hover scaling and spring animations.
 - **Hover Slide-In & Focusout Slide-Out**: Moving your mouse over the collapsed edge tab automatically slides the full dock into view; leaving the dock automatically stows it back into the edge tab after a 350ms grace period.
 - **Pin / Always-Open Mode**: Click the pin icon in the bottom toolbar (or toggle in Settings) to keep the sidebar pinned open permanently.
@@ -34,6 +34,9 @@ This is an `LSUIElement` accessory app (no Dock icon). Hover any badge to open a
 - **Your Own Provider List**: Open **Manage Providers…** in Settings to remove built-in providers or add your own, up to 10 in all. A custom provider needs an HTTPS URL that returns usage as JSON, an API key, and the path to a 0-100 percent field, like `data.percent_used`. Keys are stored in the macOS Keychain and sent as a Bearer token to that URL only, and redirects are not followed. The app is ad-hoc signed, so another program running as you could read these keys. That is the same protection as the credential files the sidebar reads.
 - **Integrated Settings Popover**: Dedicated gear button for "Start at Login" configuration (`SMAppService`), Auto-Hide preferences, and quick app termination.
 - **Detailed Quota Popovers**:
+  - The sheet opens while another app is active. Hover a badge, or click it to keep the sheet open. A click outside closes it.
+  - The sheet is as tall as its rows. A long provider scrolls. It stops at the visible screen minus 64 points instead of clipping.
+  - On open, each bar draws to its real percent. The label and the number are there immediately.
   - Live progress bars that show the full scale, blending from green through yellow and orange to red. The used part is bright and the rest is dimmed, so red is only reached at 100%.
   - Humanized reset countdowns (e.g. *"Resets in 45 min"*, *"Resets Mon 10:00 AM"*).
   - Multi-tier bucket breakdowns (session limits, weekly caps, premium interactions).
