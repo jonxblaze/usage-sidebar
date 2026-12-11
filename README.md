@@ -55,6 +55,21 @@ This is an `LSUIElement` accessory app (no Dock icon). Hover any badge to open a
 
 ---
 
+## ⬇️ Download
+
+**[Download UsageSidebar.zip](https://github.com/jonxblaze/usage-sidebar/releases/latest/download/UsageSidebar.zip)** (latest release, Apple Silicon, macOS 14+)
+
+1. Unzip it and drag `UsageSidebar.app` into `/Applications`.
+2. The app is not notarized, so macOS blocks the first launch. Clear the quarantine flag once:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/UsageSidebar.app
+   ```
+
+3. Open it. Older versions are on the [Releases](https://github.com/jonxblaze/usage-sidebar/releases) page.
+
+---
+
 ## 🛠️ Build & Installation
 
 Build the native `.app` bundle without needing a full Xcode IDE project:

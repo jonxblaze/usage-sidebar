@@ -12,8 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [1.2.16] - 2026-12-10
 
-### Changed
-- Version bump
+### Fixed
+- Grok Build usage shows again when Grok is signed in through Cursor. The sidebar falls back to `grok usage --json`.
+- Antigravity usage shows again with newer Antigravity builds. The sidebar falls back to `agy usage --json`.
 
 
 ---
