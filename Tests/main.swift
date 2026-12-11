@@ -44,6 +44,21 @@ check("without plan weekly, no outer ring", noPlanWeekly?.weeklyPercent == nil)
 let onlyPlanWeekly = snapshot([group("Gemini Models", [bucket("gemini-weekly", 0.75)])])
 check("without plan session, ring is plan weekly", onlyPlanWeekly?.ringPercent == 25)
 
+let agyCLI = JSONMap([
+    "status": "SUCCESS",
+    "command": ["data": ["groups": [[
+        "name": "Gemini Models",
+        "buckets": [
+            ["id": "gemini-weekly", "window": "weekly", "remaining_fraction": 0.3, "reset_time": "2026-12-13T05:01:52Z"],
+            ["id": "gemini-5h", "window": "5h", "remaining_fraction": 0.94, "reset_time": "2026-12-11T07:48:48Z"],
+        ],
+    ]]]],
+])!
+guard case .ok(let agySnapshot)? = AntigravityProvider.parseCLI(agyCLI) else { fatalError("Antigravity CLI fixture did not parse") }
+check("agy CLI session fills inner ring", agySnapshot.ringPercent?.rounded() == 6)
+check("agy CLI weekly fills outer ring", agySnapshot.weeklyPercent == 70)
+check("agy CLI resets are preserved", agySnapshot.rows.allSatisfy { $0.resetsAt != nil })
+
 func copilot(sku: String, _ snapshots: [String: [String: Any]]) -> UsageSnapshot? {
     guard let json = JSONMap(["access_type_sku": sku, "quota_snapshots": snapshots]),
           case .ok(let snap) = CopilotProvider.parse(json) else { return nil }
@@ -161,6 +176,17 @@ let grokProducts = grokSnapshot(period: "USAGE_PERIOD_TYPE_WEEKLY", [
 check("grok without credits keeps the product ring", grokProducts?.ringPercent == 9)
 check("grok without credits has no outer ring", grokProducts != nil && grokProducts?.weeklyPercent == nil)
 
+let grokCLI = JSONMap([
+    "status": "ok",
+    "usedPercent": 43.8,
+    "period": "weekly",
+    "resetsAt": "2026-12-15T02:43:17Z",
+])!
+guard case .ok(let grokCLISnapshot)? = GrokProvider.parseCLI(grokCLI) else { fatalError("Grok CLI fixture did not parse") }
+check("grok CLI weekly fills outer ring", grokCLISnapshot.weeklyPercent == 43.8)
+check("grok CLI without a product slice leaves inner ring empty", grokCLISnapshot.ringPercent == nil)
+check("grok CLI reset is preserved", grokCLISnapshot.rows.first?.resetsAt != nil)
+
 func weeklyStatus(_ percent: Double?) -> ProviderStatus {
     .ok(UsageSnapshot(ringPercent: 5, ringUnlimited: false, rows: [], detail: nil, weeklyPercent: percent))
 }
@@ -206,5 +232,27 @@ check(
 check("short sheet keeps its height", PopoverMeasure.height(ideal: 220, screenVisible: 1000) == 220)
 check("tall sheet stops at the screen margin", PopoverMeasure.height(ideal: 5000, screenVisible: 1000) == 936)
 check("tiny screen still leaves a sheet", PopoverMeasure.height(ideal: 5000, screenVisible: 100) == 160)
+
+// A CLI that leaves a background child holding stdout must not stall the read.
+let daemonCLI = FileManager.default.temporaryDirectory.appendingPathComponent("usage-sidebar-test-cli.sh")
+try! "#!/bin/sh\necho '{\"status\":\"ok\"}'\nsleep 30 &\nexit 0\n".write(to: daemonCLI, atomically: true, encoding: .utf8)
+try! FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: daemonCLI.path)
+let cliStart = Date()
+let cliJSON = ProcessRun.json(executable: daemonCLI.path, arguments: [], timeout: 8)
+check("CLI JSON is read when a child keeps stdout open", cliJSON?.string("status") == "ok")
+check("CLI JSON does not wait for that child", Date().timeIntervalSince(cliStart) < 3)
+try? FileManager.default.removeItem(at: daemonCLI)
+
+// A CLI that ignores SIGTERM is still killed when it times out.
+let stubbornCLI = FileManager.default.temporaryDirectory.appendingPathComponent("usage-sidebar-test-stubborn.sh")
+let stubbornPid = FileManager.default.temporaryDirectory.appendingPathComponent("usage-sidebar-test-stubborn.pid")
+try! "#!/bin/sh\necho $$ > '\(stubbornPid.path)'\ntrap '' TERM\nwhile :; do sleep 0.1; done\n".write(to: stubbornCLI, atomically: true, encoding: .utf8)
+try! FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: stubbornCLI.path)
+check("a hung CLI returns nothing", ProcessRun.json(executable: stubbornCLI.path, arguments: [], timeout: 1) == nil)
+usleep(200_000)
+let hungPid = (try? String(contentsOf: stubbornPid, encoding: .utf8)).flatMap { Int32($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
+check("a CLI that ignores SIGTERM is killed", hungPid != nil && kill(hungPid!, 0) != 0)
+try? FileManager.default.removeItem(at: stubbornCLI)
+try? FileManager.default.removeItem(at: stubbornPid)
 
 exit(failures == 0 ? 0 : 1)

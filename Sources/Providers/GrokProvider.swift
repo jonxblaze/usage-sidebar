@@ -5,6 +5,42 @@ enum GrokProvider {
     static let billingURLAlt = "https://cli-chat-proxy.grok.com/billing?format=credits"
 
     static func fetch() async -> ProviderStatus {
+        let status = await fetchBilling()
+        switch status {
+        case .notSignedIn, .missingAuth, .error:
+            // A Cursor sign-in (Grok 2.0) leaves no xAI token the billing API accepts,
+            // but `grok usage` still reads the plan through Grok's own login.
+            let cli = await Task.detached(priority: .utility) {
+                ProcessRun.json("grok", homeBin: ".grok/bin", arguments: ["usage", "--json"], timeout: 8)
+            }.value
+            return cli.flatMap(parseCLI) ?? status
+        default:
+            return status
+        }
+    }
+
+    /// `grok usage --json`: {"status":"ok","period":"weekly","usedPercent":43.8,"resetsAt":"…"}
+    static func parseCLI(_ json: JSONMap) -> ProviderStatus? {
+        guard json.string("status")?.lowercased() == "ok",
+              let used = json.double("usedPercent", "used_percent") else { return nil }
+        let percentUsed = UsageMath.clampedPercent(used)
+        let isMonthly = (json.string("period") ?? "").lowercased().contains("month")
+        return .ok(UsageSnapshot(
+            // The CLI has no Grok Build slice, so a weekly plan leaves the inner ring empty.
+            ringPercent: isMonthly ? percentUsed : nil,
+            ringUnlimited: false,
+            rows: [UsageRow(
+                title: isMonthly ? "Monthly" : "Weekly",
+                resetsAt: DateParse.date(from: json.any("resetsAt", "resets_at")),
+                percentUsed: percentUsed,
+                unlimited: false
+            )],
+            detail: nil,
+            weeklyPercent: isMonthly ? nil : percentUsed
+        ))
+    }
+
+    private static func fetchBilling() async -> ProviderStatus {
         do {
             guard let token = await Task.detached(priority: .utility, operation: { loadToken() }).value else {
                 return .notSignedIn(hint: BuiltInProvider.grok.missingHint)
