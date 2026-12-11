@@ -8,15 +8,33 @@ This is an `LSUIElement` accessory app (no Dock icon). Hover any badge to open a
 
 > **Unofficial Utility**: Reuses tokens and credentials already stored locally by those tools and queries the same usage endpoints they use internally. Credentials and secrets are never printed or transmitted to third parties.
 
-<p align="center">
-  <img src="docs/screenshots/usage-claude.png" alt="Claude usage popover beside the sidebar, showing current session and all-models weekly limits" width="250">
-  <img src="docs/screenshots/usage-grok.png" alt="Grok Build usage popover beside the sidebar, showing the weekly limit" width="250">
-  <img src="docs/screenshots/usage-antigravity.png" alt="Antigravity usage popover beside the sidebar, showing weekly and session limits for Gemini and for Claude and GPT models" width="250">
-</p>
-<p align="center">
-  <img src="docs/screenshots/usage-copilot.png" alt="Copilot usage popover beside the sidebar, showing Chat and Completions on the free plan" width="250">
-  <img src="docs/screenshots/usage-codex.png" alt="Codex usage popover beside the sidebar, showing current session and weekly limits" width="250">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/usage-claude.png" alt="Claude usage popover beside the sidebar, showing current session and all-models weekly limits" width="250"><br>
+      <sub><b>Claude Code</b></sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/usage-grok.png" alt="Grok Build usage popover beside the sidebar, showing the weekly limit" width="250"><br>
+      <sub><b>Grok Build</b></sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/usage-antigravity.png" alt="Antigravity usage popover beside the sidebar, showing weekly and session limits for Gemini and for Claude and GPT models" width="250"><br>
+      <sub><b>Antigravity</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/usage-copilot.png" alt="Copilot usage popover beside the sidebar, showing Chat and Completions on the free plan" width="250"><br>
+      <sub><b>Copilot</b></sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/screenshots/usage-codex.png" alt="Codex usage popover beside the sidebar, showing current session and weekly limits" width="250"><br>
+      <sub><b>Codex</b></sub>
+    </td>
+    <td width="33%"></td>
+  </tr>
+</table>
 
 ---
 
