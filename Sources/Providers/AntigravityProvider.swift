@@ -12,6 +12,12 @@ enum AntigravityProvider {
         if let token {
             if let status = await fetchCloud(token: token) { return status }
         }
+        // Newer Antigravity builds hide the local server's CSRF token, but `agy usage`
+        // reads the same quota summary through the user's own sign-in.
+        let cli = await Task.detached(priority: .utility) {
+            ProcessRun.json("agy", homeBin: ".gemini/bin", arguments: ["usage", "--json"], timeout: 8)
+        }.value
+        if let status = cli.flatMap(parseCLI) { return status }
         if token == nil {
             return .notSignedIn(hint: BuiltInProvider.antigravity.missingHint)
         }
@@ -47,6 +53,13 @@ enum AntigravityProvider {
         }
     }
 
+    /// `agy usage --json`: the quota summary under command.data, with snake_case keys.
+    static func parseCLI(_ json: JSONMap) -> ProviderStatus? {
+        guard json.string("status")?.uppercased() == "SUCCESS",
+              let data = json.map("command")?.map("data") else { return nil }
+        return parseSummary(data)
+    }
+
     static func parseSummary(_ json: JSONMap) -> ProviderStatus? {
         let root = json.map("response") ?? json
         guard let groups = root.array("groups") else { return nil }
@@ -55,11 +68,11 @@ enum AntigravityProvider {
         var planSession: Double?
         for groupAny in groups {
             guard let group = JSONMap(groupAny) else { continue }
-            let groupName = group.string("displayName", "display_name") ?? "Gemini"
+            let groupName = group.string("displayName", "display_name", "name") ?? "Gemini"
             guard let buckets = group.array("buckets") else { continue }
             for bucketAny in buckets {
                 guard let bucket = JSONMap(bucketAny) else { continue }
-                let id = (bucket.string("bucketId", "bucket_id") ?? "").lowercased()
+                let id = (bucket.string("bucketId", "bucket_id", "id") ?? "").lowercased()
                 let window = (bucket.string("window") ?? "").lowercased()
                 let isWeekly = id.hasSuffix("weekly") || window == "weekly"
                 let is5h = id.hasSuffix("5h") || window == "5h"

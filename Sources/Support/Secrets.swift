@@ -185,6 +185,50 @@ enum ProcessRun {
         return outData
     }
 
+    /// Runs a provider's own CLI and parses its JSON stdout. Nil if it is missing or fails.
+    ///
+    /// Stdout goes to a temp file and we wait for exit, not for EOF: `grok` and `agy`
+    /// can start a background service that inherits stdout and would hold a pipe open.
+    /// `homeBin` is the CLI's own install folder under ~, tried when no shared bin has it.
+    static func json(_ name: String, homeBin: String, arguments: [String], timeout: TimeInterval) -> JSONMap? {
+        let own = Secrets.home.appendingPathComponent(homeBin).appendingPathComponent(name).path
+        guard let path = which(name)
+                ?? (FileManager.default.isExecutableFile(atPath: own) ? own : nil) else { return nil }
+        return json(executable: path, arguments: arguments, timeout: timeout)
+    }
+
+    static func json(executable path: String, arguments: [String], timeout: TimeInterval) -> JSONMap? {
+        let outURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("usage-sidebar-\(UUID().uuidString).json")
+        guard FileManager.default.createFile(atPath: outURL.path, contents: nil,
+                                             attributes: [.posixPermissions: 0o600]),
+              let out = try? FileHandle(forWritingTo: outURL) else { return nil }
+        defer { try? FileManager.default.removeItem(at: outURL) }
+
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: path)
+        process.arguments = arguments
+        process.standardOutput = out
+        process.standardError = FileHandle.nullDevice
+        process.standardInput = FileHandle.nullDevice
+        let exited = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in exited.signal() }
+        do { try process.run() } catch { try? out.close(); return nil }
+        try? out.close()
+
+        guard exited.wait(timeout: .now() + timeout) == .success else {
+            // Polls repeat, so a CLI that ignores SIGTERM must not pile up.
+            process.terminate()
+            if exited.wait(timeout: .now() + 1) == .timedOut {
+                kill(process.processIdentifier, SIGKILL)
+            }
+            return nil
+        }
+        guard process.terminationStatus == 0,
+              let data = try? Data(contentsOf: outURL) else { return nil }
+        return JSONMap.parse(data)
+    }
+
     static func which(_ name: String) -> String? {
         let candidates = [
             "/opt/homebrew/bin/\(name)",
