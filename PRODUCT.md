@@ -53,7 +53,7 @@ A menu-bar app that asked for its own login, estimated usage, or refreshed Claud
 
 - Public source: https://github.com/jonxblaze/usage-sidebar (no GitHub releases as of 2026-11-09).
 - `README.md` and `CHANGELOG.md`. Shipped version at init: 1.2.12.
-- Screenshots: `docs/screenshots/claude-usage.png`, `docs/screenshots/grok-usage.png`.
+- Screenshots: `docs/screenshots/usage-claude.png`, `usage-grok.png`, `usage-antigravity.png`, `usage-copilot.png`, `usage-codex.png`.
 - App icon drawn by `scripts/make-icon.swift`.
 - No testimonials, user counts, press, pricing, or vendor endorsement exist. Future work must not fabricate them.
 

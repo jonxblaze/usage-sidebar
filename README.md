@@ -9,8 +9,13 @@ This is an `LSUIElement` accessory app (no Dock icon). Hover any badge to open a
 > **Unofficial Utility**: Reuses tokens and credentials already stored locally by those tools and queries the same usage endpoints they use internally. Credentials and secrets are never printed or transmitted to third parties.
 
 <p align="center">
-  <img src="docs/screenshots/claude-usage.png" alt="Claude usage popover beside the sidebar, showing session and weekly limits" width="380">
-  <img src="docs/screenshots/grok-usage.png" alt="Grok Build usage popover beside the sidebar, showing five usage limits" width="380">
+  <img src="docs/screenshots/usage-claude.png" alt="Claude usage popover beside the sidebar, showing current session and all-models weekly limits" width="250">
+  <img src="docs/screenshots/usage-grok.png" alt="Grok Build usage popover beside the sidebar, showing the weekly limit" width="250">
+  <img src="docs/screenshots/usage-antigravity.png" alt="Antigravity usage popover beside the sidebar, showing weekly and session limits for Gemini and for Claude and GPT models" width="250">
+</p>
+<p align="center">
+  <img src="docs/screenshots/usage-copilot.png" alt="Copilot usage popover beside the sidebar, showing Chat and Completions on the free plan" width="250">
+  <img src="docs/screenshots/usage-codex.png" alt="Codex usage popover beside the sidebar, showing current session and weekly limits" width="250">
 </p>
 
 ---
@@ -110,8 +115,8 @@ Those items trust `/usr/bin/security` (`apple-tool:`), not this app. The sidebar
 | Provider | Primary | Fallback |
 |---|---|---|
 | **Claude Code** | Keychain `Claude Code-credentials` (unexpired) | `~/.claude/.credentials.json` |
-| **Grok Build** | `~/.grok/auth.json` | — |
-| **Google Antigravity** | `~/.gemini/antigravity-cli/oauth_creds.json`, `~/.gemini/oauth_creds.json`, or local Language Server | `gemini` (account `antigravity`) |
+| **Grok Build** | `~/.grok/auth.json` | `grok usage --json` |
+| **Google Antigravity** | Local Language Server, `~/.gemini/antigravity-cli/oauth_creds.json`, `~/.gemini/oauth_creds.json` | `gemini` (account `antigravity`), then `agy usage --json` |
 | **GitHub Copilot** | `~/.config/gh/hosts.yml` or `gh auth token` | `gh:github.com` |
 | **Codex** | `~/.codex/auth.json` (ChatGPT sign-in) | — |
 
@@ -128,10 +133,12 @@ Those items trust `/usr/bin/security` (`apple-tool:`), not this app. The sidebar
    - Reads from `~/.grok/auth.json` (`https://accounts.x.ai/sign-in`.key, `{issuer}::{client_id}`.key, or `access_token`).
    - `GET https://cli-chat-proxy.grok.com/v1/billing?format=credits` with `x-grok-client-surface: grok-build` and `X-XAI-Token-Auth: xai-grok-cli`.
    - Outer ring tracks `config.creditUsagePercent`. Grok reports no session limit, so the inner ring and caption show the Grok Build entry in `config.productUsage`. If that entry is missing, the inner ring stays empty and the caption shows the weekly value. On a monthly period, or without `creditUsagePercent`, there is no outer ring and the inner ring shows the first row. Popover shows the quota and billing period reset date.
+   - Fallback: if that request fails (for example, Grok is signed in through Cursor, whose token the billing API rejects), runs `grok usage --json`. That gives the weekly plan percent only, so the outer ring fills and the inner Grok Build ring stays empty.
 3. **Google Antigravity**:
    - Reads from `~/.gemini/antigravity-cli/oauth_creds.json`, `~/.gemini/oauth_creds.json`, `~/.agy`, or `~/Library/Application Support/Antigravity`.
    - Primary: `POST https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary`.
-   - Fallback: Connects via local loopback language server (`RetrieveUserQuotaSummary` / `GetUserStatus` on `127.0.0.1` via TLS with `LocalTrustDelegate`).
+   - First tries the local loopback language server (`RetrieveUserQuotaSummary` / `GetUserStatus` on `127.0.0.1` via TLS with `LocalTrustDelegate`), then the cloud endpoint.
+   - Last fallback: runs `agy usage --json`, which returns the same quota summary. Newer Antigravity builds hide the language server's CSRF token, so this is often the path that works.
    - Inner ring displays the plan's session limit (`gemini-5h`), then `gemini-weekly`, then the highest bucket if those are missing. Outer ring displays `gemini-weekly`. Other limits, including per-model ones, are listed in the popover. The local language server `GetUserStatus` fallback shows the scarcest Gemini model on the inner ring and has no outer ring.
 4. **GitHub Copilot**:
    - Reads from `~/.config/gh/hosts.yml` or `gh auth token`.
