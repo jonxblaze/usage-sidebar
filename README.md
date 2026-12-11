@@ -1,6 +1,6 @@
 # Usage Sidebar
 
-**Usage Sidebar** is an always-on-top, right-edge macOS utility pill that monitors **your live quota and credit usage** across top AI coding tools: **Claude Code**, **Grok Build**, **Google Antigravity**, and **GitHub Copilot**.
+**Usage Sidebar** is an always-on-top, right-edge macOS utility pill that monitors **your live quota and credit usage** across top AI coding tools: **Claude Code**, **Codex**, **Grok Build**, **Google Antigravity**, and **GitHub Copilot**.
 
 It never invents numbers: expired credentials show **—**, and SwiftUI previews are labeled **Sample**. Tools you aren't signed in to stay hidden, and appear by themselves within about a minute of signing in.
 
@@ -29,6 +29,7 @@ This is an `LSUIElement` accessory app (no Dock icon). Hover any badge to open a
   - 🟢 **xAI Grok Build**: Official dynamic sliced ring logo with flared top-right blade wing and tapered fin (`#21E08A`).
   - 🟡 **Google Antigravity**: Multi-faceted crystal snowflake starburst mark (`#D6F01F`).
   - 🔵 **GitHub Copilot**: Official GitHub Primer Octicons astronaut robot head with visor & eye cutouts (`#409EFF`).
+  - 🟢 **OpenAI Codex**: OpenAI Blossom mark in a soft teal badge.
   - Built with a pure Swift zero-dependency SVG path parsing engine (`SVGPathEngine`).
 - **Collapsible Edge Tab**: Click the collapse handle to stow the sidebar into a minimal 18pt edge tab, or hover to expand.
 - **Your Own Provider List**: Open **Manage Providers…** in Settings to remove built-in providers or add your own, up to 10 in all. A custom provider needs an HTTPS URL that returns usage as JSON, an API key, and the path to a 0-100 percent field, like `data.percent_used`. Keys are stored in the macOS Keychain and sent as a Bearer token to that URL only, and redirects are not followed. The app is ad-hoc signed, so another program running as you could read these keys. That is the same protection as the credential files the sidebar reads.
@@ -97,6 +98,7 @@ Those items trust `/usr/bin/security` (`apple-tool:`), not this app. The sidebar
 | **Grok Build** | `~/.grok/auth.json` | — |
 | **Google Antigravity** | `~/.gemini/antigravity-cli/oauth_creds.json`, `~/.gemini/oauth_creds.json`, or local Language Server | `gemini` (account `antigravity`) |
 | **GitHub Copilot** | `~/.config/gh/hosts.yml` or `gh auth token` | `gh:github.com` |
+| **Codex** | `~/.codex/auth.json` (ChatGPT sign-in) | — |
 
 ---
 
@@ -120,6 +122,10 @@ Those items trust `/usr/bin/security` (`apple-tool:`), not this app. The sidebar
    - Reads from `~/.config/gh/hosts.yml` or `gh auth token`.
    - `GET https://api.github.com/copilot_internal/user` → `quota_snapshots`.
    - Paid plans: ring displays `premium_interactions`. Free plans have no Premium allowance, so that row is hidden and the ring displays `chat` or `completions`, whichever is higher, and the popover says **Free plan**. Unlimited buckets display **∞** / **Unlimited**.
+5. **OpenAI Codex**:
+   - Reads the ChatGPT sign-in from `~/.codex/auth.json` on each poll. API-key sign-ins do not provide ChatGPT quota windows.
+   - `GET https://chatgpt.com/backend-api/wham/usage` with the Codex access token and account ID. The request never follows redirects and does not refresh tokens.
+   - The inner ring shows a reported short session window. The outer ring shows a reported weekly window. If Codex returns only a weekly window, the inner ring stays empty.
 
 Each provider polls independently every ~60 seconds. On HTTP 429 it waits for `Retry-After` (60 seconds if the header is missing, at least 30 seconds, at most 1 hour). Other errors back off gradually, up to 5 minutes.
 
@@ -142,6 +148,7 @@ usage-sidebar/
 │   ├── Providers/
 │   │   ├── AntigravityProvider.swift # Cloud Code PA API & local language server polling
 │   │   ├── ClaudeProvider.swift      # Anthropic OAuth usage API polling
+│   │   ├── CodexProvider.swift       # OpenAI Codex quota polling
 │   │   ├── CopilotProvider.swift     # GitHub internal Copilot quota API polling
 │   │   ├── CustomProviderClient.swift # User-configured JSON usage URL polling
 │   │   └── GrokProvider.swift        # xAI CLI billing proxy API polling

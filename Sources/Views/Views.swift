@@ -500,6 +500,9 @@ struct ProviderMark: View {
         case .builtIn(.copilot):
             CopilotOfficialMark()
                 .foregroundStyle(.white)
+        case .builtIn(.codex):
+            CodexOfficialMark()
+                .foregroundStyle(.white)
         case .custom(let provider):
             Text(provider.initial)
                 .font(.system(size: 14, weight: .bold, design: .rounded))

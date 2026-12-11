@@ -13,6 +13,7 @@ swiftc \
   "$root/Sources/Support/PopoverGate.swift" \
   "$root/Sources/Providers/AntigravityProvider.swift" \
   "$root/Sources/Providers/ClaudeProvider.swift" \
+  "$root/Sources/Providers/CodexProvider.swift" \
   "$root/Sources/Providers/CopilotProvider.swift" \
   "$root/Sources/Providers/GrokProvider.swift" \
   "$root/Tests/main.swift" \

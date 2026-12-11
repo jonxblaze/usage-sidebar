@@ -6,6 +6,7 @@ enum BuiltInProvider: String, CaseIterable, Codable, Identifiable {
     case grok
     case antigravity
     case copilot
+    case codex
 
     var id: String { rawValue }
 
@@ -15,6 +16,7 @@ enum BuiltInProvider: String, CaseIterable, Codable, Identifiable {
         case .grok: return "Grok Build"
         case .antigravity: return "Antigravity"
         case .copilot: return "Copilot"
+        case .codex: return "Codex"
         }
     }
 
@@ -26,6 +28,7 @@ enum BuiltInProvider: String, CaseIterable, Codable, Identifiable {
         case .grok: return Color(red: 0.13, green: 0.88, blue: 0.54)
         case .antigravity: return Color(red: 0.84, green: 0.94, blue: 0.12)
         case .copilot: return Color(red: 0.25, green: 0.62, blue: 1.0)
+        case .codex: return Color(red: 0.55, green: 0.80, blue: 0.74)
         }
     }
 
@@ -39,6 +42,8 @@ enum BuiltInProvider: String, CaseIterable, Codable, Identifiable {
             return "Open the Antigravity app (or run agy) and sign in with Google."
         case .copilot:
             return "Run gh auth login, then this sidebar can read Copilot quota."
+        case .codex:
+            return "Open Codex and sign in with ChatGPT so ~/.codex/auth.json exists."
         }
     }
 }

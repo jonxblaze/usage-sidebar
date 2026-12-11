@@ -8,7 +8,7 @@ macos
 
 ## Users
 
-Developers who use more than one of Claude Code, Grok Build, Google Antigravity, and GitHub Copilot. They are mid-session and need remaining quota in peripheral vision so they can switch tools before a limit hits.
+Developers who use more than one of Claude Code, Codex, Grok Build, Google Antigravity, and GitHub Copilot. They are mid-session and need remaining quota in peripheral vision so they can switch tools before a limit hits.
 
 The author uses it too. Other people installing it, and trusting what they see without the author in the room, is part of the product. There is no separate buyer, admin, or team role.
 
@@ -34,11 +34,11 @@ A menu-bar app that asked for its own login, estimated usage, or refreshed Claud
 
 ## Capabilities and Constraints
 
-- Built-in providers are Claude Code, Grok Build, Google Antigravity, and GitHub Copilot. A provider stays hidden until a saved sign-in exists, then appears on its own. An expired sign-in keeps its badge. Removed providers stay removed.
+- Built-in providers are Claude Code, Codex, Grok Build, Google Antigravity, and GitHub Copilot. A provider stays hidden until a saved sign-in exists, then appears on its own. An expired sign-in keeps its badge. Removed providers stay removed.
 - Custom providers are allowed, up to 10 providers in all. A custom provider is an HTTPS URL that returns usage as JSON, an API key, and the path to a 0–100 percent field. The key is stored in the macOS Keychain and sent as a Bearer token to that URL only. Redirects are not followed.
 - Claude Code's OAuth token is read and never refreshed. Refreshing it would rotate Claude Code's active session.
 - Credentials and secrets are never printed and never sent to a third party. The app is ad-hoc signed, so another program running as the same user could read keys the sidebar stored. That is the same exposure as the credential files it already reads. Do not describe the protection as stronger than that.
-- Unofficial. Not affiliated with Anthropic, xAI, Google, or GitHub. MIT license. Not an App Store app.
+- Unofficial. Not affiliated with Anthropic, OpenAI, xAI, Google, or GitHub. MIT license. Not an App Store app.
 - The public source repo is the confirmed distribution. A packaged download, a website, and pricing were not decided. Do not invent them.
 - No product-specific accessibility standard was set.
 - The implementation is Swift and SwiftUI, compiled with `swiftc`. Minimum system version is macOS 14.

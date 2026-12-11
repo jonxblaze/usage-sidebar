@@ -93,6 +93,35 @@ check("claude outer ring is weekly", lowClaude?.weeklyPercent == 43)
 check("claude 1 means 1%, not 100%", claude(session: 1, weekly: 1)?.ringPercent == 1)
 check("claude full session reads 100", claude(session: 100, weekly: 43)?.ringPercent == 100)
 
+func codex(_ limits: [String: Any]) -> UsageSnapshot? {
+    guard let json = JSONMap(["rate_limit": limits]),
+          case .ok(let snap) = CodexProvider.parse(json) else { return nil }
+    return snap
+}
+
+let codexBoth = codex([
+    "primary_window": ["used_percent": 18, "limit_window_seconds": 18_000, "reset_at": 1_800_000_000],
+    "secondary_window": ["used_percent": 46, "limit_window_seconds": 604_800, "reset_at": 1_800_500_000],
+])
+check("codex session fills inner ring", codexBoth?.ringPercent == 18)
+check("codex weekly fills outer ring", codexBoth?.weeklyPercent == 46)
+check("codex windows show reset times", codexBoth?.rows.allSatisfy { $0.resetsAt != nil } == true)
+
+let codexWeeklyOnly = codex([
+    "primary_window": ["used_percent": 31, "limit_window_seconds": 604_800, "reset_at": 1_800_500_000],
+    "secondary_window": NSNull(),
+])
+check("codex weekly-only response leaves inner ring empty", codexWeeklyOnly != nil && codexWeeklyOnly?.ringPercent == nil)
+check("codex weekly-only response labels its row weekly", codexWeeklyOnly?.rows.map(\.title) == ["Weekly"])
+check("codex weekly-only response fills outer ring", codexWeeklyOnly?.weeklyPercent == 31)
+
+let codexLegacy = codex([
+    "five_hour": ["percent_left": 75, "reset_time_ms": 1_800_000_000_000],
+    "weekly": ["percent_left": 20, "reset_time_ms": 1_800_500_000_000],
+])
+check("codex legacy remaining percent becomes used percent", codexLegacy?.ringPercent == 25 && codexLegacy?.weeklyPercent == 80)
+check("codex missing windows shows an error", CodexProvider.parse(JSONMap(["rate_limit": [:]])!) == .error("Codex usage payload had no quota windows."))
+
 func grokStatus(period: String, _ extra: [String: Any] = ["creditUsagePercent": 21.0]) -> ProviderStatus? {
     var config = extra
     config["currentPeriod"] = ["type": period, "end": "2026-11-08T00:00:00Z"]

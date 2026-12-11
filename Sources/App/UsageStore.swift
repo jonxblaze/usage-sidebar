@@ -7,6 +7,7 @@ final class UsageStore: ObservableObject {
     /// Each ring is about 66pt tall, so more than this runs off a laptop screen.
     static let maxProviders = 10
     private static let providersKey = "providers"
+    private static let codexAddedKey = "codexBuiltInAdded"
 
     @Published private(set) var providers: [ProviderEntry] {
         didSet {
@@ -48,9 +49,17 @@ final class UsageStore: ObservableObject {
     private static func savedProviders() -> [ProviderEntry] {
         guard let data = UserDefaults.standard.data(forKey: providersKey),
               let saved = try? JSONDecoder().decode([ProviderEntry].self, from: data) else {
+            UserDefaults.standard.set(true, forKey: codexAddedKey)
             return ProviderEntry.defaults
         }
-        return saved
+        guard !UserDefaults.standard.bool(forKey: codexAddedKey) else { return saved }
+        UserDefaults.standard.set(true, forKey: codexAddedKey)
+        guard saved.count < maxProviders, !saved.contains(.builtIn(.codex)) else { return saved }
+        let updated = saved + [.builtIn(.codex)]
+        if let encoded = try? JSONEncoder().encode(updated) {
+            UserDefaults.standard.set(encoded, forKey: providersKey)
+        }
+        return updated
     }
 
     func status(for entry: ProviderEntry) -> ProviderStatus {
@@ -158,6 +167,7 @@ final class UsageStore: ObservableObject {
         case .builtIn(.grok): return await GrokProvider.fetch()
         case .builtIn(.antigravity): return await AntigravityProvider.fetch()
         case .builtIn(.copilot): return await CopilotProvider.fetch()
+        case .builtIn(.codex): return await CodexProvider.fetch()
         case .custom(let provider): return await CustomProviderClient.fetch(provider)
         }
     }
