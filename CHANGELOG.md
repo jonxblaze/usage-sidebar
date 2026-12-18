@@ -10,6 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.2.17] - 2026-12-17
+
+### Fixed
+- **Hover popovers**: track pointer hover with an AppKit `NSTrackingArea` (`.activeAlways`) in `PanelHover.swift` instead of SwiftUI's `.onHover`, which stopped firing on the non-activating panel while another app was active.
+
+---
+
 ## [1.2.16] - 2026-12-10
 
 ### Fixed

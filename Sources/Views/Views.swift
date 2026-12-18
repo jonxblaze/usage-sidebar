@@ -134,7 +134,7 @@ struct SidebarRoot: View {
                     .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .onHover { pinHovered = $0 }
+                .onPanelHover { pinHovered = $0 }
                 .help(!store.autoHide ? "Sidebar is pinned open" : "Pin sidebar (prevent auto-hide)")
 
                 Button {
@@ -159,7 +159,7 @@ struct SidebarRoot: View {
                     .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .onHover { gearHovered = $0 }
+                .onPanelHover { gearHovered = $0 }
                 .background {
                     PanelPopover(id: "settings", isPresented: _settingsOpen.projectedValue, edge: .minX) {
                         SettingsPopover(store: store)
@@ -180,7 +180,7 @@ struct SidebarRoot: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .onHover { collapseHovered = $0 }
+            .onPanelHover { collapseHovered = $0 }
             .help("Hide sidebar (collapse to tab)")
         }
     }
@@ -198,7 +198,7 @@ struct SidebarRoot: View {
         .background {
             SidebarBackground()
         }
-        .onHover { hovering in
+        .onPanelHover { hovering in
             isMouseInsideSidebar = hovering
             if hovering {
                 exitTimerTask?.cancel()
@@ -228,7 +228,7 @@ struct SidebarRoot: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { hovering in
+        .onPanelHover { hovering in
             tabHovered = hovering
             if hovering && store.autoHide && !store.expanded {
                 exitTimerTask?.cancel()
@@ -365,7 +365,7 @@ struct RingCell: View {
             .animation(.spring(response: 0.25, dampingFraction: 0.72), value: hover)
         }
         .buttonStyle(.plain)
-        .onHover { handleHover($0) }
+        .onPanelHover { handleHover($0) }
         .background {
             PanelPopover(id: id, isPresented: isOpen, edge: .minX) {
                 UsagePopover(entry: entry, status: status)

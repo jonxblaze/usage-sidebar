@@ -196,6 +196,8 @@ usage-sidebar/
 │   │   ├── JSONMap.swift         # Dynamic JSON tree traversal and safe casting
 │   │   └── Secrets.swift         # Keychain query, process execution, token regex redaction
 │   ├── Views/
+│   │   ├── PanelHover.swift      # AppKit NSTrackingArea (.activeAlways) hover tracking for the non-activating panel
+│   │   ├── PanelPopover.swift    # Single transient AppKit NSPopover host for usage sheets and settings
 │   │   ├── ProvidersWindow.swift # Manage Providers window and add-provider form
 │   │   └── Views.swift           # SwiftUI UI, EdgeScoopShape, SVGPathEngine, and popovers
 │   └── Info.plist                # LSUIElement, macOS 14 bundle configuration
